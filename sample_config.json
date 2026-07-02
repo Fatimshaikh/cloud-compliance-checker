@@ -1,0 +1,108 @@
+{
+    "project_name": "Cymbal Bank GCP Project",
+    "environment": "production",
+    "assessed_by": "Fatima Shaikh",
+    "framework": "NIST CSF",
+    "users": [
+        {
+            "email": "admin@cymbalbank.com",
+            "roles": [
+                "roles/viewer",
+                "roles/editor"
+            ],
+            "mfa_enabled": true
+        },
+        {
+            "email": "dev@cymbalbank.com",
+            "roles": [
+                "roles/owner"
+            ],
+            "mfa_enabled": false
+        },
+        {
+            "email": "analyst@cymbalbank.com",
+            "roles": [
+                "roles/bigquery.dataViewer"
+            ],
+            "mfa_enabled": true
+        },
+        {
+            "email": "service-account@cymbalbank.iam.gserviceaccount.com",
+            "roles": [
+                "roles/editor"
+            ],
+            "mfa_enabled": false
+        }
+    ],
+    "storage": [
+        {
+            "name": "customer-data-bucket",
+            "encryption_enabled": false,
+            "public_access": true,
+            "versioning_enabled": false
+        },
+        {
+            "name": "logs-bucket",
+            "encryption_enabled": true,
+            "public_access": false,
+            "versioning_enabled": true
+        },
+        {
+            "name": "backup-bucket",
+            "encryption_enabled": true,
+            "public_access": false,
+            "versioning_enabled": false
+        }
+    ],
+    "firewall_rules": [
+        {
+            "name": "allow-all-ingress",
+            "direction": "INGRESS",
+            "ports": [
+                "0-65535"
+            ],
+            "source": "0.0.0.0/0"
+        },
+        {
+            "name": "allow-ssh",
+            "direction": "INGRESS",
+            "ports": [
+                "22"
+            ],
+            "source": "10.0.0.0/8"
+        },
+        {
+            "name": "allow-https",
+            "direction": "INGRESS",
+            "ports": [
+                "443"
+            ],
+            "source": "0.0.0.0/0"
+        }
+    ],
+    "monitoring": {
+        "logging_enabled": true,
+        "alerting_enabled": false,
+        "siem_connected": false,
+        "audit_logs_enabled": true
+    },
+    "network": {
+        "vpc_enabled": true,
+        "ssl_enabled": true,
+        "vpn_enabled": false,
+        "public_ips": [
+            "34.123.45.67",
+            "35.234.56.78"
+        ]
+    },
+    "incident_response": {
+        "plan_exists": true,
+        "last_tested": "2024-01-15",
+        "team_trained": false
+    },
+    "recovery": {
+        "backup_enabled": true,
+        "recovery_plan_exists": false,
+        "rto_defined": false
+    }
+}
